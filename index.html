@@ -1,14 +1,19 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lolpawlak TV</title>
-<link rel="icon" type="image/png" href="./logo.png">
 
 <noscript>
   <title>Lolpawlak TV - Enable the goddamn JavaScript!!11111!!!!11!!!!!!!</title>
 </noscript>
+
+<script>
+  document.title = "Lolpawlak TV";
+</script>
+
+<link rel="icon" type="image/png" href="./logo.png">
 
 <style>
 * {
@@ -59,18 +64,12 @@ body.danger-theme {
   align-items: center;
   gap: 15px;
   padding: 12px 16px;
-
-  /* Sticky top bar */
   position: sticky;
   top: 0;
   z-index: 900;
-
-  /* Hide/show animation */
   transform: translateY(0);
   transition: transform 0.25s ease;
 }
-
-/* Hide topbar when scrolling down */
 
 .topbar.hidden {
   transform: translateY(-110%);
@@ -923,8 +922,6 @@ function goBack() {
 
 function openMenu() {
   document.getElementById("sideMenu").classList.add("open");
-
-  /* Keep the topbar visible while menu is open */
   document.getElementById("topbar").classList.remove("hidden");
 }
 
@@ -1003,14 +1000,11 @@ const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
 function handleThemeSelect(value) {
 
   if (value === "more") {
-
     extraThemes.classList.add("visible");
-
     return;
   }
 
   extraThemes.classList.remove("visible");
-
   changeTheme(value);
 }
 
@@ -1030,47 +1024,34 @@ function changeTheme(mode) {
   if (mode === "light") {
 
     document.body.classList.add("light-theme");
-
     logo.src = "./logos/Normal.png";
-
     themeSelect.value = "light";
-
     extraThemes.classList.remove("visible");
 
   } else if (mode === "system") {
 
     applySystemTheme();
-
     logo.src = "./logos/Normal.png";
-
     themeSelect.value = "system";
-
     extraThemes.classList.remove("visible");
 
   } else if (mode === "dark") {
 
     logo.src = "./logos/Normal.png";
-
     themeSelect.value = "dark";
-
     extraThemes.classList.remove("visible");
 
   } else if (mode === "normal") {
 
     logo.src = "./logos/Normal.png";
-
     themeSelect.value = "more";
-
     extraThemes.classList.add("visible");
 
   } else if (mode === "danger") {
 
     document.body.classList.add("danger-theme");
-
     logo.src = "./logos/theme1.png";
-
     themeSelect.value = "more";
-
     extraThemes.classList.add("visible");
 
   }
@@ -1203,10 +1184,8 @@ function loadRecommended(currentId) {
 }
 
 /* TOPBAR SCROLL BEHAVIOR */
-/* Hide while scrolling down, show while scrolling up */
 
 let lastScrollY = window.scrollY;
-let scrollTimeout = null;
 
 window.addEventListener("scroll", function() {
 
@@ -1216,28 +1195,23 @@ window.addEventListener("scroll", function() {
   const currentScrollY = window.scrollY;
   const scrollDifference = currentScrollY - lastScrollY;
 
-  /* Always show at the very top */
   if (currentScrollY <= 10) {
     topbar.classList.remove("hidden");
     lastScrollY = currentScrollY;
     return;
   }
 
-  /* Keep visible if menu is open */
   if (sideMenu.classList.contains("open")) {
     topbar.classList.remove("hidden");
     lastScrollY = currentScrollY;
     return;
   }
 
-  /* Ignore tiny scroll movements */
   if (Math.abs(scrollDifference) > 8) {
 
     if (scrollDifference > 0) {
-      /* Scrolling down */
       topbar.classList.add("hidden");
     } else {
-      /* Scrolling up */
       topbar.classList.remove("hidden");
     }
 
@@ -1255,3 +1229,4 @@ loadDebugMode();
 
 </body>
 </html>
+```
