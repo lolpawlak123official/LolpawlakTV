@@ -51,6 +51,13 @@ body.danger-theme {
   --accent-hover: #d8bfab;
 }
 
+/* CORRUPTED THEME */
+
+body.corrupted-theme {
+  --accent: #420069;
+  --accent-hover: #5c0092;
+}
+
 /* TOP BAR */
 
 .topbar,
@@ -138,7 +145,7 @@ body.danger-theme {
 
 .search button {
   background: var(--accent);
-  color: #111;
+  color: #fff;
   border: none;
   padding: 9px 15px;
   cursor: pointer;
@@ -247,6 +254,11 @@ body.danger-theme {
 .theme-danger-button {
   background: #EFE4B0 !important;
   color: #111 !important;
+}
+
+.theme-corrupted-button {
+  background: #420069 !important;
+  color: white !important;
 }
 
 /* VERSION */
@@ -393,7 +405,7 @@ iframe {
 button {
   margin-top: 10px;
   background: var(--accent);
-  color: #111;
+  color: #fff;
   border: none;
   padding: 8px 14px;
   cursor: pointer;
@@ -614,6 +626,13 @@ button:hover {
         Danger
       </button>
 
+      <button
+        class="theme-corrupted-button"
+        onclick="changeTheme('corrupted')"
+      >
+        Corrupted
+      </button>
+
     </div>
 
     <label for="debugMode">
@@ -628,7 +647,7 @@ button:hover {
     <button onclick="showMain()">Back to Main</button>
 
     <div id="settingsVersion" class="version-text">
-      Version 1.0.1_02
+      Version 1.0.2
     </div>
 
   </div>
@@ -667,7 +686,7 @@ button:hover {
     <div class="grid" id="videos"></div>
 
     <div id="mainVersion" class="version-text">
-      Version 1.0.1_02
+      Version 1.0.2
     </div>
   </div>
 
@@ -1015,7 +1034,8 @@ function changeTheme(mode) {
 
   document.body.classList.remove(
     "light-theme",
-    "danger-theme"
+    "danger-theme",
+    "corrupted-theme"
   );
 
   const logo = document.getElementById("siteLogo");
@@ -1053,6 +1073,13 @@ function changeTheme(mode) {
     themeSelect.value = "more";
     extraThemes.classList.add("visible");
 
+  } else if (mode === "corrupted") {
+
+    document.body.classList.add("corrupted-theme");
+    logo.src = "./logos/theme2.png";
+    themeSelect.value = "more";
+    extraThemes.classList.add("visible");
+
   }
 
 }
@@ -1063,7 +1090,8 @@ function applySystemTheme() {
 
   document.body.classList.remove(
     "light-theme",
-    "danger-theme"
+    "danger-theme",
+    "corrupted-theme"
   );
 
   if (systemTheme.matches) {
